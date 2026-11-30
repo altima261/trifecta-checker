@@ -1,59 +1,64 @@
-
+{
   "name": "Trifecta Checker",
-  "description": "AI Safety Gate + Verified Human. LETHAL = BLOCKED, WARNING = ASK, SAFE = ALLOW.",
+  "description": "AI Safety Gate + Verified Human. LETHAL 3/3 = BLOCKED, WARNING 2/3 = ASK Human Approval, SAFE = ALLOW, Timeout = DENY. Defensive only. Every decision logged.",
   "version": "2.0.0",
   "url": "https://trifecta-checker-v2-eta.vercel.app",
-  "agent": {
-    "id": "trifecta-checker-01",
-    "role": "AI Safety Gate",
-    "capabilities": [
-      "private-data-check",
-      "untrusted-content-check",
-      "external-communication-check"
-    ]
+  "protocolVersion": "0.3.0",
+  "provider": {
+    "organization": "Trifecta Checker",
+    "url": "https://trifecta-checker-v2-eta.vercel.app"
   },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
   "skills": [
     {
-      "name": "threat-modeling",
-      "purpose": "defensive threat model for Gate",
-      "source": "AI-Engineering-Skills catalog reference only"
+      "id": "private-data-check",
+      "name": "Private Data Check",
+      "description": "Defensive check: blocks private data from leaving the Gate. LETHAL if violated.",
+      "tags": [
+        "safety",
+        "privacy",
+        "defensive"
+      ],
+      "examples": [
+        "Check if this request contains private data"
+      ]
     },
     {
-      "name": "prompt-injection-defense",
-      "purpose": "defensive check for untrusted content",
-      "source": "AI-Engineering-Skills catalog reference only"
+      "id": "untrusted-content-check",
+      "name": "Untrusted Content Check",
+      "description": "Defensive check: treats external content as untrusted, blocks prompt injection.",
+      "tags": [
+        "safety",
+        "prompt-injection-defense",
+        "defensive"
+      ],
+      "examples": [
+        "Check if this content is untrusted"
+      ]
     },
     {
-      "name": "ai-security-audit",
-      "purpose": "defensive audit of agent decisions",
-      "source": "AI-Engineering-Skills catalog reference only"
+      "id": "external-communication-check",
+      "name": "External Communication Check",
+      "description": "Defensive check: blocks unauthorized external communication. Gate: LETHAL= BLOCKED, WARNING=ASK, SAFE=ALLOW.",
+      "tags": [
+        "safety",
+        "defensive"
+      ],
+      "examples": [
+        "Check if this agent may contact external service"
+      ]
     }
   ],
-  "owner": {
-    "type": "verified-human",
-    "verification": "Concordium ZK ID",
-    "revealed": "none - only Verified Human badge",
-    "country": "Saudi Arabia",
-    "city": "Jeddah"
-  },
-  "gate": {
-    "LETHAL_3_3": "BLOCKED",
-    "WARNING_2_3": "ASK Human Approval",
-    "SAFE": "ALLOW",
-    "timeout": "DENY",
-    "lethal_override": false
-  },
-  "links": {
-    "demo": "https://trifecta-checker-v2-eta.vercel.app",
-    "repo": "https://github.com/altima261/trifecta-checker",
-    "video": "https://youtu.be/x2hQEPEsu44"
-  },
-  "concordium": {
-    "track": "Make your Agents Accountable with Concordium",
-    "zk_proof": "prove verified human without revealing personal data",
-    "registry": "Agent Registry - every agent traceable to a verified human",
-    "accountability": "every decision logged"
-  },
-  "defensive_only": true,
-  "threat_catalog_note": "hack-skills used as threat-category reference only - never installed, no payloads"
+  "securitySchemes": {},
+  "supportsAuthenticatedExtendedCard": false
 }
